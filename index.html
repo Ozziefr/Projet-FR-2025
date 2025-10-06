@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projet de français — Présentation de la Russie</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --dark-bg: #121212;
+        --dark-surface: #1e1e1e;
+        --dark-card: #252525;
+        --dark-text: #e0e0e0;
+        --dark-text-secondary: #a0a0a0;
+        --accent-blue: #3a86ff;
+        --accent-blue-dark: #2667cc;
+        --accent-gold: #ffd166;
+        --accent-red: #ef476f;
+        --accent-green: #06d6a0;
+        --border-radius: 12px;
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--dark-bg);
+        color: var(--dark-text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, var(--dark-surface), #2d3748);
+        color: white;
+        padding: 1.5rem 2rem;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      header h1 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(
+          to right,
+          var(--accent-blue),
+          var(--accent-gold)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      header p {
+        color: var(--dark-text-secondary);
+        margin-bottom: 1rem;
+        font-size: clamp(0.9rem, 2vw, 1.1rem);
+      }
+
+      /* Navigation */
+      nav {
+        margin-top: 1rem;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      nav a {
+        color: var(--dark-text);
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+        transition: var(--transition);
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: clamp(0.8rem, 2vw, 1rem);
+      }
+
+      nav a:hover {
+        background: var(--accent-blue);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Mobile Menu */
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--dark-text);
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 0.5rem;
+      }
+
+      .mobile-nav {
+        display: none;
+        flex-direction: column;
+        background: var(--dark-surface);
+        padding: 1rem;
+        border-radius: var(--border-radius);
+        margin-top: 1rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .mobile-nav.active {
+        display: flex;
+      }
+
+      .mobile-nav a {
+        color: var(--dark-text);
+        text-decoration: none;
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: var(--transition);
+      }
+
+      .mobile-nav a:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--accent-blue);
+      }
+
+      /* Main Content */
+      section {
+        padding: 3rem 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-card {
+        background: var(--dark-card);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        margin-bottom: 2rem;
+      }
+
+      section h2 {
+        text-align: center;
+        color: var(--accent-blue);
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        margin-bottom: 1.5rem;
+        position: relative;
+      }
+
+      section h2::after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(
+          to right,
+          var(--accent-blue),
+          var(--accent-gold)
+        );
+        margin: 0.5rem auto 2rem;
+        border-radius: 2px;
+      }
+
+      section p {
+        margin-bottom: 1.5rem;
+        color: var(--dark-text-secondary);
+        font-size: clamp(1rem, 2vw, 1.05rem);
+        line-height: 1.7;
+      }
+
+      /* Stats Section */
+      .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .stat-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        text-align: center;
+        transition: var(--transition);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent-gold);
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        font-size: 1rem;
+        color: var(--dark-text-secondary);
+      }
+
+      /* Timeline */
+      .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 2rem auto;
+      }
+
+      .timeline::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        background: var(--accent-blue);
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -2px;
+      }
+
+      .timeline-item {
+        padding: 10px 40px;
+        position: relative;
+        width: 50%;
+        box-sizing: border-box;
+      }
+
+      .timeline-item:nth-child(odd) {
+        left: 0;
+      }
+
+      .timeline-item:nth-child(even) {
+        left: 50%;
+      }
+
+      .timeline-content {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--border-radius);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: var(--accent-gold);
+        border-radius: 50%;
+        top: 15px;
+        z-index: 1;
+      }
+
+      .timeline-item:nth-child(odd)::after {
+        right: -10px;
+      }
+
+      .timeline-item:nth-child(even)::after {
+        left: -10px;
+      }
+
+      .timeline-year {
+        font-weight: bold;
+        color: var(--accent-blue);
+        margin-bottom: 0.5rem;
+      }
+
+      /* Culture Icons */
+      .culture-icons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .culture-icon {
+        text-align: center;
+        width: 120px;
+      }
+
+      .culture-icon i {
+        font-size: 2.5rem;
+        color: var(--accent-gold);
+        margin-bottom: 0.5rem;
+      }
+
+      .culture-icon span {
+        display: block;
+        color: var(--dark-text-secondary);
+        font-size: 0.9rem;
+      }
+
+      /* Fact Cards */
+      .fact-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .fact-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        border-left: 4px solid var(--accent-green);
+        transition: var(--transition);
+      }
+
+      .fact-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .fact-card h3 {
+        color: var(--accent-green);
+        margin-bottom: 0.5rem;
+      }
+
+      /* Gallery */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .gallery-item {
+        position: relative;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: var(--transition);
+        height: 220px;
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .gallery-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+
+      .gallery-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 0.8rem;
+        font-size: 0.9rem;
+        transform: translateY(100%);
+        transition: var(--transition);
+      }
+
+      .gallery-item:hover .gallery-caption {
+        transform: translateY(0);
+      }
+
+      /* Globe Section */
+      .globe-container {
+        width: 100%;
+        height: 500px;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark-surface);
+        color: var(--dark-text-secondary);
+        text-align: center;
+        padding: 2rem;
+        font-size: 0.9rem;
+        margin-top: 3rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      footer p {
+        margin-bottom: 0.5rem;
+      }
+
+      footer strong {
+        color: var(--accent-gold);
+      }
+
+      /* Animations */
+      [data-animate] {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+      }
+
+      [data-animate].visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Back to top button */
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--accent-blue);
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        z-index: 100;
+      }
+
+      .back-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .back-to-top:hover {
+        background: var(--accent-blue-dark);
+        transform: translateY(-3px);
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        header {
+          padding: 1rem;
+        }
+
+        .desktop-nav {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+          margin: 0 auto;
+        }
+
+        section {
+          padding: 2rem 1rem;
+        }
+
+        .section-card {
+          padding: 1.5rem;
+        }
+
+        .globe-container {
+          height: 350px;
+        }
+
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-item {
+          height: 200px;
+        }
+
+        .timeline::after {
+          left: 31px;
+        }
+
+        .timeline-item {
+          width: 100%;
+          padding-left: 70px;
+          padding-right: 25px;
+        }
+
+        .timeline-item:nth-child(even) {
+          left: 0;
+        }
+
+        .timeline-item::after {
+          left: 21px;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+          right: auto;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .section-card {
+          padding: 1rem;
+        }
+
+        .globe-container {
+          height: 250px;
+        }
+
+        .back-to-top {
+          bottom: 20px;
+          right: 20px;
+          width: 40px;
+          height: 40px;
+        }
+
+        .culture-icons {
+          gap: 1rem;
+        }
+
+        .culture-icon {
+          width: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Projet de français — Présentation de la Russie</h1>
+      <p>Réalisé par <strong>Djawad Grimes "Ozzie"</strong></p>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="desktop-nav">
+        <a href="#apropos">À propos</a>
+        <a href="#histoire">Histoire</a>
+        <a href="#culture">Culture</a>
+        <a href="#geographie">Géographie</a>
+        <a href="#nature">Nature</a>
+        <a href="#globe">Globe 3D</a>
+        <a href="#sources">Sources</a>
+      </nav>
+
+      <nav class="mobile-nav" id="mobileNav">
+        <a href="#apropos">À propos</a>
+        <a href="#histoire">Histoire</a>
+        <a href="#culture">Culture</a>
+        <a href="#geographie">Géographie</a>
+        <a href="#nature">Nature</a>
+        <a href="#globe">Globe 3D</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </header>
+
+    <section id="apropos" data-animate>
+      <div class="section-card">
+        <h2>À propos de la Russie</h2>
+        <p>
+          La Russie est le plus grand pays du monde, s'étendant sur l'Europe de
+          l'Est et le nord de l'Asie. Avec une superficie de plus de 17 millions
+          de km², elle couvre plus d'un huitième de la surface habitée de la
+          Terre.
+        </p>
+        <p>
+          Sa capitale, Moscou, et Saint-Pétersbourg reflètent son histoire
+          impériale et sa modernité impressionnante. La Russie possède une riche
+          diversité culturelle avec plus de 190 groupes ethniques.
+        </p>
+
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-number">17.1M</div>
+            <div class="stat-label">km² de superficie</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">146M</div>
+            <div class="stat-label">Habitants</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">11</div>
+            <div class="stat-label">Fuseaux horaires</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">190+</div>
+            <div class="stat-label">Groupes ethniques</div>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <div class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1551334787-21e6bd3ab135?auto=format&fit=crop&w=800&q=80"
+              alt="Kremlin de Moscou"
+            />
+            <div class="gallery-caption">Kremlin de Moscou</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://levelencre.com/wp-content/uploads/2018/01/header.jpg"
+              alt="Place Rouge"
+            />
+            <div class="gallery-caption">Place Rouge</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://assets.intermedes.voyage/images/travels/7057/18685.jpg/1920/Moscou%20City%20-%20Russie%20(Moscou%20Capitale).jpg?ratio=66.66"
+              alt="Moscou moderne"
+            />
+            <div class="gallery-caption">Moscou Moderne</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="histoire" data-animate>
+      <div class="section-card">
+        <h2>Histoire de la Russie</h2>
+        <p>
+          L'histoire russe est riche et complexe, marquée par des périodes
+          impériales, révolutionnaires et modernes. De la Rus' de Kiev à l'Union
+          soviétique, puis à la Fédération de Russie, son influence sur le monde
+          est majeure.
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-year">862</div>
+              <p>
+                Fondation de la Rus' de Kiev, le premier état slave oriental
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-year">1547</div>
+              <p>Ivan IV le Terrible devient le premier tsar de Russie</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-year">1721</div>
+              <p>Pierre le Grand fonde l'Empire russe</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-year">1917</div>
+              <p>Révolution russe et création de l'Union soviétique</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-year">1991</div>
+              <p>
+                Dissolution de l'URSS et création de la Fédération de Russie
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <div class="gallery-item">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpyKEG8pkHfm0AnABccp_781zpu9dnWcy1qw&s"
+              alt="Saint-Pétersbourg"
+            />
+            <div class="gallery-caption">Saint-Pétersbourg</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://lumieresdelaville.net/wp-content/uploads/2019/01/Cathedral_of_the_Immaculate_Conception_Moscow_Exterier_-_2.jpg"
+              alt="Architecture russe"
+            />
+            <div class="gallery-caption">Architecture Russe</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://mf.b37mrtl.ru/rbthmedia/images/2019.08/article/5d650f3e15e9f9662268bf50.jpg"
+              alt="Monuments historiques"
+            />
+            <div class="gallery-caption">Monuments Historiques</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="culture" data-animate>
+      <div class="section-card">
+        <h2>Culture Russe</h2>
+        <p>
+          La Russie est célèbre pour sa littérature, sa musique classique, son
+          ballet et sa gastronomie. Des écrivains comme Tolstoï, Dostoïevski et
+          Tchekhov ont marqué la culture mondiale.
+        </p>
+
+        <div class="culture-icons">
+          <div class="culture-icon">
+            <i class="fas fa-book-open"></i>
+            <span>Littérature</span>
+          </div>
+          <div class="culture-icon">
+            <i class="fas fa-music"></i>
+            <span>Musique</span>
+          </div>
+          <div class="culture-icon">
+            <i class="fas fa-theater-masks"></i>
+            <span>Ballet</span>
+          </div>
+          <div class="culture-icon">
+            <i class="fas fa-utensils"></i>
+            <span>Cuisine</span>
+          </div>
+          <div class="culture-icon">
+            <i class="fas fa-palette"></i>
+            <span>Art</span>
+          </div>
+        </div>
+
+        <div class="fact-cards">
+          <div class="fact-card">
+            <h3>Littérature Russe</h3>
+            <p>
+              La Russie a produit certains des plus grands écrivains mondiaux,
+              dont Tolstoï, Dostoïevski, Pouchkine et Tchekhov. Leurs œuvres
+              explorent des thèmes profonds comme la moralité, la spiritualité
+              et la condition humaine.
+            </p>
+          </div>
+          <div class="fact-card">
+            <h3>Musique Classique</h3>
+            <p>
+              Des compositeurs russes comme Tchaïkovski, Rachmaninoff et
+              Stravinsky ont révolutionné la musique classique. Leurs
+              compositions sont encore largement jouées dans le monde entier.
+            </p>
+          </div>
+          <div class="fact-card">
+            <h3>Ballet Russe</h3>
+            <p>
+              Le ballet russe est réputé pour sa technique impeccable et son
+              expressivité. Des compagnies comme le Bolchoï et le Mariinsky sont
+              considérées comme parmi les meilleures au monde.
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <div class="gallery-item">
+            <img
+              src="https://mywowo.net/media/images/cache/mosca_teatro_bolshoi_02_esterno_interno_jpg_1200_630_cover_85.jpg"
+              alt="Théâtre Bolchoï"
+            />
+            <div class="gallery-caption">Théâtre Bolchoï</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://images-prod.anothermag.com/640/azure/another-prod/170/0/170092.jpg"
+              alt="Ballet russe"
+            />
+            <div class="gallery-caption">Ballet Russe</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://www.advantour.com/russia/images/food/russian-cuisine-in-russia.jpg"
+              alt="Cuisine russe traditionnelle"
+            />
+            <div class="gallery-caption">Cuisine Traditionnelle</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="geographie" data-animate>
+      <div class="section-card">
+        <h2>Géographie et Climat</h2>
+        <p>
+          La Russie s'étend sur deux continents, l'Europe et l'Asie, avec une
+          grande diversité géographique. Elle possède des frontières avec 14
+          pays et est baignée par 12 mers de trois océans différents.
+        </p>
+
+        <div class="fact-cards">
+          <div class="fact-card">
+            <h3>Villes Majeures</h3>
+            <p>
+              <strong>Moscou</strong> - La capitale et plus grande ville avec
+              plus de 12 millions d'habitants.
+            </p>
+            <p>
+              <strong>Saint-Pétersbourg</strong> - Ancienne capitale impériale
+              et centre culturel.
+            </p>
+            <p><strong>Novossibirsk</strong> - Plus grande ville de Sibérie.</p>
+          </div>
+          <div class="fact-card">
+            <h3>Fleuves Importants</h3>
+            <p>
+              <strong>Volga</strong> - Le plus long fleuve d'Europe (3 690 km).
+            </p>
+            <p>
+              <strong>Ienisseï</strong> - Un des plus grands fleuves de Sibérie.
+            </p>
+            <p>
+              <strong>Léna</strong> - Un des plus longs fleuves du monde (4 400
+              km).
+            </p>
+          </div>
+          <div class="fact-card">
+            <h3>Climat</h3>
+            <p>
+              La Russie connaît une grande variété climatique, allant du climat
+              subtropical sur la côte de la mer Noire au climat arctique en
+              Sibérie. Les hivers peuvent être extrêmement froids, avec des
+              températures descendant jusqu'à -50°C dans certaines régions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nature" data-animate>
+      <div class="section-card">
+        <h2>La Nature en Russie</h2>
+        <p>
+          La Russie possède des paysages magnifiques : forêts, montagnes,
+          toundras et lacs immenses. Le lac Baïkal est le plus profond du monde
+          et représente la beauté naturelle du pays.
+        </p>
+
+        <div class="fact-cards">
+          <div class="fact-card">
+            <h3>Lac Baïkal</h3>
+            <p>
+              Avec une profondeur maximale de 1 642 mètres, le lac Baïkal est le
+              lac le plus profond du monde. Il contient environ 20% de l'eau
+              douce non gelée de la planète.
+            </p>
+          </div>
+          <div class="fact-card">
+            <h3>Forêts de Sibérie</h3>
+            <p>
+              La taïga sibérienne est la plus grande forêt du monde, couvrant
+              des millions de kilomètres carrés. Elle abrite une biodiversité
+              unique avec des espèces comme l'ours brun et le tigre de Sibérie.
+            </p>
+          </div>
+          <div class="fact-card">
+            <h3>Montagnes de l'Oural</h3>
+            <p>
+              Cette chaîne de montagnes s'étend sur 2 500 km et constitue la
+              frontière traditionnelle entre l'Europe et l'Asie. Elle est riche
+              en ressources minérales.
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <div class="gallery-item">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREvC9KQNR6O-ZtPL6WkyhQNLGpjHjqRpjnmg&s"
+              alt="Lac Baïkal"
+            />
+            <div class="gallery-caption">Lac Baïkal</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtqiiBK0HLyOiB1yBfBJByorngtdyq31kwqw&s"
+              alt="Montagnes de l'Oural"
+            />
+            <div class="gallery-caption">Montagnes de l'Oural</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://lespetitesanalyses.com/wp-content/uploads/2024/05/les-petites-analyses-dans-les-forets-de-siberie-tesson-resume.jpg?w=1024"
+              alt="Forêt de Sibérie"
+            />
+            <div class="gallery-caption">Forêt de Sibérie</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="globe" data-animate>
+      <div class="section-card">
+        <h2>Globe Terrestre 3D</h2>
+        <div class="globe-container">
+          <iframe
+            src="https://earth3dmap.com/3d-globe/"
+            allowfullscreen
+            scrolling="no"
+          ></iframe>
+        </div>
+        <p style="margin-top: 1.5rem; text-align: center">
+          Explorez le globe et localisez la Russie pour découvrir son immense
+          territoire. La Russie s'étend sur 11 fuseaux horaires et couvre plus
+          de 17 millions de kilomètres carrés.
+        </p>
+      </div>
+    </section>
+
+    <section id="sources" data-animate>
+      <div class="section-card">
+        <h2>Sources & Crédits</h2>
+        <p>
+          . Réalisé par <strong>Djawad Grimes "Ozzie"</strong> — Projet de
+          français 2025.
+        </p>
+        <div class="fact-cards">
+          <div class="fact-card">
+            <h3>Références</h3>
+            <p>• Encyclopédie Britannica - Histoire de la Russie</p>
+            <p>• National Geographic - Géographie russe</p>
+            <p>• UNESCO - Patrimoine culturel russe</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        © 2025 — Projet de français réalisé par
+        <strong>Djawad Grimes "Ozzie"</strong>
+      </p>
+    </footer>
+
+    <div class="back-to-top" id="backToTop">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+      // Animation on scroll
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document
+        .querySelectorAll("[data-animate]")
+        .forEach((el) => observer.observe(el));
+
+      // Back to top button
+      const backToTopButton = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", () => {
+        if (window.pageYOffset > 300) {
+          backToTopButton.classList.add("visible");
+        } else {
+          backToTopButton.classList.remove("visible");
+        }
+      });
+
+      backToTopButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+
+      // Mobile menu functionality
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileNav = document.getElementById("mobileNav");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileNav.classList.toggle("active");
+        mobileMenuBtn.innerHTML = mobileNav.classList.contains("active")
+          ? '<i class="fas fa-times"></i>'
+          : '<i class="fas fa-bars"></i>';
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".mobile-nav a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNav.classList.remove("active");
+          mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll("nav a").forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("href");
+          const targetElement = document.querySelector(targetId);
+
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: "smooth",
+          });
+        });
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !mobileNav.contains(e.target) &&
+          !mobileMenuBtn.contains(e.target)
+        ) {
+          mobileNav.classList.remove("active");
+          mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        }
+      });
+    </script>
+  </body>
+</html>
